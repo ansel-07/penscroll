@@ -57,7 +57,8 @@ Aparecerá su nombre, por ejemplo `BOTON = "BTN_STYLUS2"`. Los botones del lápi
 
 GNOME recibe la pulsación del botón antes que penscroll, así que el botón no puede hacer nada visible por su cuenta.
 
-- **Botón del lápiz:** en *Settings → Graphics Tablets*, sección del lápiz, asígnale *Send Keystroke* con una combinación que no haga nada, como `Ctrl+Alt+Shift+P`. No le dejes clic central, derecho, atrás ni adelante. Tampoco uses `Ctrl+Alt+F1`–`F12`, que cambian de consola. Esta opción necesita GNOME 47.4 o posterior.
+- **Botón del lápiz:** en *Settings → Graphics Tablets*, sección del lápiz, asígnale *Assign Keystroke* con una combinación que no haga nada, como `Ctrl+Alt+Shift+P`. No le dejes clic central, derecho, atrás ni adelante. Tampoco uses `Ctrl+Alt+F1`–`F12`, que cambian de consola. Esta opción necesita GNOME 47.4 o posterior.
+- **Botón de clic derecho (`BOTON_DERECHO`):** asígnale en GNOME **el mismo atajo inofensivo**, no *Right Mouse Button Click*. El clic derecho lo genera penscroll. Si en GNOME un botón tiene *Right Mouse Button Click* y el otro un atajo, GNOME acaba aplicando el atajo también al primero.
 - **ExpressKey:** en *Map Buttons*, déjala en *Application defined*.
 - **Xournal++:** si ese botón tenía asignada una herramienta (goma, mano…) en *Edit → Preferences → Stylus*, quítasela.
 
@@ -68,6 +69,7 @@ Toda la configuración está al principio de `~/.local/bin/penscroll.py`:
 | Opción | Por defecto | Qué hace |
 |---|---|---|
 | `BOTON` | `"BTN_STYLUS2"` | Botón que se mantiene pulsado para arrastrar |
+| `BOTON_DERECHO` | `"BTN_STYLUS"` | Botón del lápiz con el que penscroll hace clic derecho (`None`: desactivado) |
 | `GANANCIA` | `1.0` | Cuánto se desplaza la página por píxel de movimiento |
 | `NATURAL` | `True` | `True`: la página sigue al lápiz. `False`: sentido contrario |
 | `HORIZONTAL` | `False` | También desplazamiento lateral |
@@ -131,7 +133,3 @@ Para leer el lápiz, tu usuario pasa a estar en el grupo `input`. Eso permite qu
 ./desinstalar.sh             # quita el script y el servicio
 ./desinstalar.sh --permisos  # además, quita la regla de udev y el grupo input
 ```
-
-## Licencia
-
-MIT. Consulta [LICENSE](LICENSE).

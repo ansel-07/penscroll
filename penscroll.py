@@ -36,7 +36,10 @@ from evdev import ecodes as e
 # ------------------------------- Configuración -------------------------------
 BOTON = "BTN_STYLUS2"  # botón que se mantiene pulsado: una ExpressKey (BTN_0..BTN_3)
                        # o un botón del lápiz (BTN_STYLUS, BTN_STYLUS2). Ver: penscroll.py botones
-GANANCIA = 1.0         # rueda por píxel de movimiento (120 = un "clic" de rueda)
+BOTON_DERECHO = "BTN_STYLUS"  # botón del lápiz con el que penscroll hace clic derecho
+                       # (None: desactivado). Evita un fallo de GNOME al asignar
+                       # "Right Mouse Button Click" a un botón cuando el otro tiene atajo.
+GANANCIA = 1.0        # rueda por píxel de movimiento (120 = un "clic" de rueda)
 NATURAL = True         # True: la página sigue al lápiz, como si la arrastraras
 HORIZONTAL = False     # True: también desplazamiento lateral
 CLIC_CENTRAL = True    # una pulsación corta y sin mover el lápiz hace clic central
@@ -253,6 +256,7 @@ class Rueda:
 def bucle(lapiz, pad, ui):
     mapa = Mapa(lapiz)
     codigo_boton = e.ecodes[BOTON]
+    codigo_derecho = e.ecodes[BOTON_DERECHO] if BOTON_DERECHO else None
     en_lapiz = codigo_boton in BOTONES_LAPIZ
     origen = lapiz if en_lapiz else pad
     rx, ry = lapiz.absinfo(e.ABS_X).value, lapiz.absinfo(e.ABS_Y).value
@@ -291,6 +295,19 @@ def bucle(lapiz, pad, ui):
                                 rx = ev.value
                             elif ev.code == e.ABS_Y:
                                 ry = ev.value
+                        elif ev.type == e.EV_KEY and ev.code == codigo_derecho:
+                            # Clic derecho con el puntero virtual, donde está el lápiz.
+                            if ev.value == 1:
+                                if not arrastrando:
+                                    mover(ui, *mapa(rx, ry))
+                                ui.write(e.EV_KEY, e.BTN_RIGHT, 1)
+                                ui.syn()
+                            elif ev.value == 0:
+                                ui.write(e.EV_KEY, e.BTN_RIGHT, 0)
+                                ui.syn()
+                                if APARCAR_CURSOR and not arrastrando:
+                                    mover(ui, 1.0, 1.0)
+                                    ui.syn()
                         elif ev.type == e.EV_KEY and ev.code == e.BTN_TOOL_PEN:
                             if ev.value == 0 and ignorar:
                                 ignorar -= 1
