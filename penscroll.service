@@ -1,0 +1,12 @@
+[Unit]
+Description=Scroll con el lapiz de la tableta en los bordes
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/bin/penscroll.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target
