@@ -131,3 +131,7 @@ Para leer el lápiz, tu usuario pasa a estar en el grupo `input`. Eso permite qu
 ./desinstalar.sh             # quita el script y el servicio
 ./desinstalar.sh --permisos  # además, quita la regla de udev y el grupo input
 ```
+
+## Licencia
+
+MIT. Consulta [LICENSE](LICENSE).
